@@ -1,0 +1,6 @@
+flexllmgen
+torch>=1.12
+transformers>=4.24
+numpy>=1.22
+tqdm>=4.64
+pyyaml>=6.0

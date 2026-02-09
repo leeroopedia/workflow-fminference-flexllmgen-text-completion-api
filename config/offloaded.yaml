@@ -1,0 +1,37 @@
+# FlexLLMGen Text Completion - Offloaded Configuration
+#
+# This configuration distributes OPT-30B across GPU, CPU, and disk.
+# Suitable for single-GPU machines with 16-24 GB VRAM.
+
+model:
+  name: "facebook/opt-30b"
+  weight_path: "~/opt_weights"
+
+offloading:
+  weights_gpu_percent: 0
+  weights_cpu_percent: 100
+  cache_gpu_percent: 0
+  cache_cpu_percent: 100
+  activations_gpu_percent: 100
+  activations_cpu_percent: 0
+  offload_dir: "~/flexllmgen_offload_dir"
+
+generation:
+  max_new_tokens: 32
+  max_length: 128
+  do_sample: true
+  temperature: 0.7
+  stop_on_newline: true
+
+performance:
+  overlap: true
+  sep_layer: true
+  pin_weight: true
+  cpu_cache_compute: false
+  attn_sparsity: 1.0
+
+compression:
+  compress_weight: true
+  compress_cache: true
+  num_bits: 4
+  group_size: 64

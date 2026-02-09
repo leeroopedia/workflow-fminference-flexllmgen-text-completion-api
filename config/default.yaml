@@ -1,0 +1,39 @@
+# FlexLLMGen Text Completion - Default Configuration
+#
+# This configuration runs OPT-6.7B entirely on GPU.
+# Adjust offloading percentages for larger models or limited hardware.
+
+model:
+  name: "facebook/opt-6.7b"
+  weight_path: "~/opt_weights"
+
+offloading:
+  # Each pair sums to <= 100. Remainder goes to disk.
+  # Format: [gpu_percent, cpu_percent]
+  weights_gpu_percent: 100
+  weights_cpu_percent: 0
+  cache_gpu_percent: 100
+  cache_cpu_percent: 0
+  activations_gpu_percent: 100
+  activations_cpu_percent: 0
+  offload_dir: "~/flexllmgen_offload_dir"
+
+generation:
+  max_new_tokens: 32
+  max_length: 128
+  do_sample: true
+  temperature: 0.7
+  stop_on_newline: true
+
+performance:
+  overlap: true
+  sep_layer: true
+  pin_weight: true
+  cpu_cache_compute: false
+  attn_sparsity: 1.0
+
+compression:
+  compress_weight: false
+  compress_cache: false
+  num_bits: 4
+  group_size: 64
